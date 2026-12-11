@@ -1,0 +1,67 @@
+
+---
+interface Landmark {
+    id: number;
+    name: string;
+    category: string;
+    location: string;
+    year: string;
+    image: string;
+    description: string;
+    status: string;
+}
+
+const { landmark } = Astro.props as { landmark: Landmark };
+---
+
+<article class="group overflow-hidden border border-theme bg-(--surface) transition-all duration-300 hover:-translate-y-1 hover:shadow-xl scroll-reveal">
+
+    <!-- LANDMARK IMAGE -->
+    <div class="relative overflow-hidden bg-[#EDE5D8]">
+        <img
+            src={landmark.image}
+            alt={`${landmark.name} in Silay City`}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <span class="absolute left-4 top-4 bg-[#F5F0E6] px-3 py-2 text-[9px] font-semibold uppercase tracking-widest text-[#30231D]">
+            {landmark.category}
+        </span>
+    </div>
+
+    <!-- LANDMARK DETAILS -->
+    <div class="p-6 md:p-7">
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[10px] uppercase tracking-wider text-muted">
+                {landmark.location}
+            </span>
+
+            <span class="font-display text-lg text-(--accent)">
+                {landmark.year}
+            </span>
+        </div>
+
+        <h3 class="mt-4 font-display text-2xl leading-tight md:text-3xl">
+            {landmark.name}
+        </h3>
+
+        <p class="mt-4 text-xs leading-7 text-muted">
+            {landmark.description}
+        </p>
+
+        <!-- VISITOR STATUS -->
+        <div class="mt-6 border-t border-theme pt-5">
+            <p class="text-[9px] font-semibold uppercase tracking-widest text-(--accent)">
+                Visitor Information
+            </p>
+
+            <p class="mt-2 text-xs leading-6 text-muted">
+                {landmark.status}
+            </p>
+        </div>
+
+    </div>
+
+</article>

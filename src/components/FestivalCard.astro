@@ -1,0 +1,67 @@
+
+---
+interface Festival {
+    id: number;
+    name: string;
+    category: string;
+    month: string;
+    image: string;
+    description: string;
+    highlight: string;
+}
+
+const { festival } = Astro.props as { festival: Festival };
+---
+
+<article class="group grid gap-5 overflow-hidden border-b border-theme pb-7 transition-all duration-500 sm:grid-cols-[.9fr_1.1fr] scroll-reveal">
+
+    <!-- FESTIVAL IMAGE -->
+    <div class="relative overflow-hidden bg-[#EDE5D8]">
+        <img
+            src={festival.image}
+            alt={`${festival.name} in Silay City`}
+            loading="lazy"
+            class="aspect-[5/4] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-70"></div>
+
+        <span class="absolute bottom-4 left-4 bg-[#F5F0E6] px-4 py-2 text-[9px] font-semibold uppercase tracking-widest text-[#30231D]">
+            Silay City
+        </span>
+    </div>
+
+    <!-- FESTIVAL DETAILS -->
+    <div class="flex flex-col justify-center py-2">
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[9px] font-semibold uppercase tracking-[.16em] text-[var(--accent)]">
+                {festival.category}
+            </span>
+
+            <span class="border border-theme px-3 py-2 text-[10px] text-muted">
+                {festival.month}
+            </span>
+        </div>
+
+        <h3 class="mt-5 font-display text-2xl leading-tight transition-colors duration-300 group-hover:text-[var(--accent)] md:text-3xl">
+            {festival.name}
+        </h3>
+
+        <p class="mt-4 text-xs leading-7 text-muted">
+            {festival.description}
+        </p>
+
+        <div class="mt-5 border-l-2 border-[var(--gold)] pl-4">
+            <p class="text-[9px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+                Festival Highlight
+            </p>
+
+            <p class="mt-2 text-xs font-medium text-[var(--foreground)]">
+                {festival.highlight}
+            </p>
+        </div>
+
+    </div>
+
+</article>

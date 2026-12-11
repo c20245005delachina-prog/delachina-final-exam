@@ -1,0 +1,45 @@
+
+---
+interface Props {
+    eyebrow: string;
+    title: string;
+    description: string;
+    image?: string;
+    imageAlt?: string;
+}
+
+const {
+    eyebrow,
+    title,
+    description,
+    image,
+    imageAlt = 'Silay City heritage architecture',
+} = Astro.props;
+---
+
+<section class="border-b border-theme">
+    <div class="container-main grid items-center gap-10 py-16 md:grid-cols-[1fr_.85fr] md:py-20">
+        <div class="inner-page-header">
+            <p class="text-[10px] font-semibold uppercase tracking-[.24em] text-[var(--accent)]">
+                {eyebrow}
+            </p>
+
+            <h1 class="mt-5 font-display text-4xl leading-tight md:text-6xl">
+                {title}
+            </h1>
+
+            <p class="mt-6 max-w-xl text-sm leading-8 text-muted">
+                {description}
+            </p>
+        </div>
+
+        {image && (
+            <img
+                src={image}
+                alt={imageAlt}
+                class="h-64 w-full object-cover md:h-[340px]"
+                fetchpriority="high"
+            />
+        )}
+    </div>
+</section>

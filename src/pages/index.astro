@@ -1,11 +1,440 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festival.js';
+
+const photos = {
+    balayNegrense:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Balay_Negrense_road_view_%28Cinco_De_Noviembre%2C_Silay%2C_Negros_Occidental%3B_10-27-2022%29.jpg/1280px-Balay_Negrense_road_view_%28Cinco_De_Noviembre%2C_Silay%2C_Negros_Occidental%3B_10-27-2022%29.jpg',
+
+    bernardino:
+        'https://upload.wikimedia.org/wikipedia/commons/6/69/Bernandino_Jalandoni_Ancestral_House%2C_Silay_City%2C_Negros_Occidental.JPG',
+
+    sanDiego:
+        'https://upload.wikimedia.org/wikipedia/commons/9/93/San_Diego_Pro-Cathedral_back_with_old_church_ruins_%28Zamora%2C_Silay%2C_Negros_Occidental%3B_10-30-2022%29.jpg',
+
+    cinco:
+        'https://upload.wikimedia.org/wikipedia/commons/9/94/Silay_city_proper%2C_Cinco_De_Noviembre_marker_%28Silay%2C_Negros_Occidental%3B_10-27-2022%29.jpg',
+
+    kansilay:
+        'https://johndavelorega.wordpress.com/wp-content/uploads/2018/03/1498032077_kansilay-2.jpg',
+
+    hofilena:
+        'https://upload.wikimedia.org/wikipedia/commons/9/92/Gaston_Ancestral_House_%28Balay_Negrense%29.jpg',
+};
+
+const featuredLandmarks = landmarks.slice(0, 3).map((landmark, index) => ({
+    ...landmark,
+    image: [
+        photos.balayNegrense,
+        photos.bernardino,
+        photos.sanDiego,
+    ][index],
+}));
+
+const featuredFestivals = festivals.slice(0, 2).map((festival, index) => ({
+    ...festival,
+    image: [
+        photos.kansilay,
+        photos.cinco,
+    ][index],
+}));
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+    title="Discover Silay City"
+    description="Explore the heritage houses, landmarks, festivals, and culture of Silay City, Negros Occidental."
+>
+
+    <!-- TOP ICON NAVIGATION -->
+    <nav
+        aria-label="Homepage quick navigation"
+        class="sticky top-0 z-40 border-b border-[#E4D8C8] bg-[#F5F0E6]/95 backdrop-blur-md dark:border-[#514137] dark:bg-[#241C18]/95"
+    >
+        <div class="container-main flex items-center justify-center gap-2 py-3 sm:gap-5">
+
+            <a
+                href="/"
+                aria-label="Home"
+                class="group flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[#B76545] transition hover:bg-[#EAD9C9] dark:hover:bg-[#514137]"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v11h14V9"/>
+                    <path d="M9 20v-7h6v7"/>
+                </svg>
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Home</span>
+            </a>
+
+            <a
+                href="/landmarks"
+                aria-label="Explore landmarks"
+                class="group flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[#786D63] transition hover:bg-[#EAD9C9] hover:text-[#B76545] dark:text-[#C0AEA0] dark:hover:bg-[#514137]"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 21v-8h6v8"/>
+                    <path d="M9 8h.01M15 8h.01"/>
+                </svg>
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Landmarks</span>
+            </a>
+
+            <a
+                href="/festivals"
+                aria-label="Explore festivals"
+                class="group flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[#786D63] transition hover:bg-[#EAD9C9] hover:text-[#B76545] dark:text-[#C0AEA0] dark:hover:bg-[#514137]"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v3"/>
+                    <path d="m19 5-2 2"/>
+                    <path d="M22 12h-3"/>
+                    <path d="m5 5 2 2"/>
+                    <path d="M2 12h3"/>
+                    <path d="M8 14a4 4 0 1 1 8 0c0 2-1 3-2 4h-4c-1-1-2-2-2-4Z"/>
+                    <path d="M10 21h4"/>
+                    <path d="M10 18h4"/>
+                </svg>
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Festivals</span>
+            </a>
+
+            <a
+                href="/visit"
+                aria-label="Visitor guide"
+                class="group flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[#786D63] transition hover:bg-[#EAD9C9] hover:text-[#B76545] dark:text-[#C0AEA0] dark:hover:bg-[#514137]"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span class="text-[10px] font-semibold uppercase tracking-wider">Visit</span>
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[650px] overflow-hidden bg-[#30231D] sm:min-h-[720px]">
+
+        <img
+            src={photos.balayNegrense}
+            alt="Balay Negrense ancestral house in Silay City, Negros Occidental"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+            fetchpriority="high"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-r from-[#211711]/90 via-[#211711]/65 to-[#211711]/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#211711]/70 via-transparent to-[#211711]/20"></div>
+
+        <div class="container-main relative z-10 flex min-h-[650px] items-center py-20 sm:min-h-[720px]">
+            <div class="max-w-3xl text-white">
+
+                <div class="hero-eyebrow mb-6 flex items-center gap-3">
+                    <span class="h-px w-10 bg-[#D8B36F]"></span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.3em] text-[#E8C98D]">
+                        Negros Occidental · Philippines
+                    </span>
+                </div>
+
+                <h1 class="hero-title font-display text-5xl font-medium leading-[1.08] tracking-tight sm:text-7xl lg:text-8xl">
+                    Discover<br />
+                    <span class="italic text-[#E5BC7A]">Silay City.</span>
+                </h1>
+
+                <p class="hero-description mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-lg">
+                    Walk through the stories of ancestral mansions, discover
+                    colorful cultural celebrations, and experience the timeless
+                    heritage of the Paris of Negros.
+                </p>
+
+                <div class="hero-actions mt-9 flex flex-wrap gap-4">
+                    <a
+                        href="/landmarks"
+                        class="inline-flex items-center gap-3 bg-[#B76545] px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:bg-[#995238]"
+                    >
+                        Explore Heritage
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a
+                        href="/festivals"
+                        class="inline-flex items-center gap-3 border border-white/60 px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:bg-white hover:text-[#30231D]"
+                    >
+                        Discover Festivals
+                    </a>
+                </div>
+
+                <div class="mt-16 flex items-center gap-4 text-xs tracking-widest text-white/70">
+                    <span class="h-px w-12 bg-[#D8B36F]"></span>
+                    A CITY OF HISTORY, ART & CULTURE
+                </div>
+
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 right-8 hidden text-right text-xs text-white/70 md:block">
+            <p>FEATURED HERITAGE LANDMARK</p>
+            <p class="mt-1 font-display text-lg text-white">Balay Negrense</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="bg-[#F5F0E6] py-24 dark:bg-[#241C18]">
+        <div class="container-main grid items-center gap-12 lg:grid-cols-2">
+
+            <div class="reveal">
+                <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#B76545]">
+                    Welcome to Silay
+                </p>
+
+                <h2 class="font-display text-4xl leading-tight text-[#30231D] dark:text-[#F5F0E6] sm:text-5xl">
+                    Where every street<br />
+                    <span class="italic text-[#B76545]">tells a story.</span>
+                </h2>
+
+                <p class="mt-7 leading-8 text-[#786D63] dark:text-[#C0AEA0]">
+                    Silay City is known for its preserved heritage houses,
+                    historical landmarks, artistic traditions, and lively
+                    celebrations. Its historic streets offer a glimpse into
+                    the city's past and the stories of the people who shaped it.
+                </p>
+
+                <p class="mt-4 leading-8 text-[#786D63] dark:text-[#C0AEA0]">
+                    This guide invites you to discover the architecture,
+                    history, and cultural experiences that make Silay a
+                    remarkable destination in Negros Occidental.
+                </p>
+
+                <a
+                    href="/visit"
+                    class="mt-8 inline-flex items-center gap-3 border-b border-[#B76545] pb-2 text-xs font-bold uppercase tracking-widest text-[#B76545] transition hover:gap-5"
+                >
+                    Plan Your Visit <span>→</span>
+                </a>
+            </div>
+
+            <div class="reveal relative">
+                <img
+                    src={photos.bernardino}
+                    alt="Bernardino Jalandoni Museum, the Pink House in Silay City"
+                    class="h-[420px] w-full object-cover shadow-xl"
+                    loading="lazy"
+                />
+                <div class="absolute -bottom-6 -left-5 hidden border border-[#D8B36F] bg-[#F5F0E6] p-6 dark:bg-[#30251F] sm:block">
+                    <p class="font-display text-3xl text-[#B76545]">1908</p>
+                    <p class="mt-1 text-[10px] uppercase tracking-widest text-[#786D63] dark:text-[#C0AEA0]">
+                        Heritage architecture
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURED LANDMARKS -->
+    <section class="bg-[#EDE5D8] py-24 dark:bg-[#30251F]">
+        <div class="container-main">
+
+            <div class="reveal mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div>
+                    <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#B76545]">
+                        Explore the City
+                    </p>
+                    <h2 class="font-display text-4xl text-[#30231D] dark:text-[#F5F0E6] sm:text-5xl">
+                        Heritage Landmarks
+                    </h2>
+                    <p class="mt-4 max-w-xl leading-7 text-[#786D63] dark:text-[#C0AEA0]">
+                        Discover the ancestral homes and historic structures
+                        that preserve Silay City's rich cultural identity.
+                    </p>
+                </div>
+
+                <a
+                    href="/landmarks"
+                    class="text-xs font-bold uppercase tracking-widest text-[#B76545] transition hover:tracking-[0.18em]"
+                >
+                    View All Landmarks →
+                </a>
+            </div>
+
+            <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+                {featuredLandmarks.map((landmark) => (
+                    <div class="reveal">
+                        <LandmarkCard landmark={landmark} />
+                    </div>
+                ))}
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HERITAGE STORY -->
+    <section class="overflow-hidden bg-[#30231D] py-24 text-[#F5F0E6]">
+        <div class="container-main grid items-center gap-14 lg:grid-cols-2">
+
+            <div class="reveal">
+                <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#D8B36F]">
+                    The Paris of Negros
+                </p>
+
+                <h2 class="font-display text-4xl leading-tight sm:text-5xl">
+                    A beautiful<br />
+                    <span class="italic text-[#D8B36F]">piece of history.</span>
+                </h2>
+
+                <p class="mt-7 leading-8 text-white/70">
+                    From elegant ancestral houses to the historic San Diego
+                    Pro-Cathedral, Silay's architecture reflects generations
+                    of local craftsmanship, culture, and history.
+                </p>
+
+                <p class="mt-4 leading-8 text-white/70">
+                    Every landmark has a story worth discovering. Take time
+                    to appreciate the details, respect the heritage spaces,
+                    and learn about the people behind them.
+                </p>
+
+                <a
+                    href="/landmarks"
+                    class="mt-8 inline-flex items-center gap-3 border-b border-[#D8B36F] pb-2 text-xs font-bold uppercase tracking-widest text-[#D8B36F] transition hover:gap-5"
+                >
+                    Discover Silay's History <span>→</span>
+                </a>
+            </div>
+
+            <div class="reveal grid grid-cols-2 gap-4">
+                <img
+                    src={photos.sanDiego}
+                    alt="San Diego Pro-Cathedral and its historic surroundings in Silay City"
+                    class="mt-10 h-64 w-full object-cover"
+                    loading="lazy"
+                />
+                <img
+                    src={photos.cinco}
+                    alt="Cinco de Noviembre historical marker in Silay City"
+                    class="h-64 w-full object-cover"
+                    loading="lazy"
+                />
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FESTIVALS -->
+    <section class="bg-[#F5F0E6] py-24 dark:bg-[#241C18]">
+        <div class="container-main">
+
+            <div class="reveal mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div>
+                    <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#B76545]">
+                        Celebrate Local Culture
+                    </p>
+
+                    <h2 class="font-display text-4xl text-[#30231D] dark:text-[#F5F0E6] sm:text-5xl">
+                        Festivals of Silay
+                    </h2>
+
+                    <p class="mt-4 max-w-xl leading-7 text-[#786D63] dark:text-[#C0AEA0]">
+                        Experience the traditions, performances, and
+                        celebrations that bring the city together.
+                    </p>
+                </div>
+
+                <a
+                    href="/festivals"
+                    class="text-xs font-bold uppercase tracking-widest text-[#B76545] transition hover:tracking-[0.18em]"
+                >
+                    View All Festivals →
+                </a>
+            </div>
+
+            <div class="grid gap-7 md:grid-cols-2">
+                {featuredFestivals.map((festival) => (
+                    <div class="reveal">
+                        <FestivalCard festival={festival} />
+                    </div>
+                ))}
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KANSILAY FEATURE -->
+    <section class="relative min-h-[500px] overflow-hidden bg-[#30231D]">
+        <img
+            src={photos.kansilay}
+            alt="Colorful dancers performing during Silay City's Hugyaw Kansilay Festival"
+            class="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+        />
+
+        <div class="absolute inset-0 bg-[#211711]/75"></div>
+
+        <div class="container-main relative z-10 flex min-h-[500px] items-center justify-center py-20 text-center">
+            <div class="reveal max-w-3xl text-white">
+                <p class="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-[#E8C98D]">
+                    A Celebration of Culture
+                </p>
+
+                <h2 class="font-display text-5xl leading-tight sm:text-7xl">
+                    Hugyaw<br />
+                    <span class="italic text-[#E5BC7A]">Kansilay.</span>
+                </h2>
+
+                <p class="mx-auto mt-7 max-w-xl leading-8 text-white/80">
+                    Inspired by the legend of Princess Kansilay, this
+                    celebration highlights the creativity, identity,
+                    and cultural spirit of Silay City.
+                </p>
+
+                <a
+                    href="/festivals"
+                    class="mt-9 inline-flex items-center gap-3 bg-[#B76545] px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#995238]"
+                >
+                    Explore the Festival <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISITOR CTA -->
+    <section class="bg-[#EDE5D8] py-24 text-center dark:bg-[#30251F]">
+        <div class="container-main reveal">
+
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#B76545]">
+                Your Journey Starts Here
+            </p>
+
+            <h2 class="mx-auto max-w-3xl font-display text-4xl leading-tight text-[#30231D] dark:text-[#F5F0E6] sm:text-5xl">
+                Experience the charm<br />
+                of <span class="italic text-[#B76545]">Silay City.</span>
+            </h2>
+
+            <p class="mx-auto mt-6 max-w-xl leading-8 text-[#786D63] dark:text-[#C0AEA0]">
+                Plan your heritage visit, discover local celebrations,
+                and experience the stories that make Silay special.
+            </p>
+
+            <div class="mt-9 flex flex-wrap justify-center gap-4">
+                <a
+                    href="/visit"
+                    class="bg-[#B76545] px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#995238]"
+                >
+                    Visitor Guide
+                </a>
+
+                <a
+                    href="/landmarks"
+                    class="border border-[#B76545] px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#B76545] transition hover:bg-[#B76545] hover:text-white"
+                >
+                    Explore Landmarks
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</BaseLayout>

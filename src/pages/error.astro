@@ -1,0 +1,34 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="Error | Silay City Heritage Guide"
+    description="There was a problem submitting your message."
+>
+    <main class="mx-auto max-w-xl px-6 py-24 text-center">
+        <span class="text-5xl">⚠️</span>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">
+            Submission Failed
+        </p>
+
+        <h1 class="mt-4 font-display text-4xl">
+            Something Went Wrong
+        </h1>
+
+        <p class="mt-4 leading-8 text-muted">
+            Unfortunately, we couldn't process your message.
+            Please check your information and try again.
+            We apologize for the inconvenience.
+        </p>
+
+        <a
+            href="/#contact"
+            class="mt-8 inline-block bg-[var(--accent)] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+        >
+            Try Again
+        </a>
+    </main>
+</BaseLayout>

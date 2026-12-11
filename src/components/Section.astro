@@ -1,0 +1,41 @@
+
+---
+interface Props {
+    eyebrow?: string;
+    title: string;
+    description?: string;
+    centered?: boolean;
+}
+
+const {
+    eyebrow,
+    title,
+    description,
+    centered = false,
+} = Astro.props;
+---
+
+<section class="container-main py-16 md:py-20">
+    <div class:list={[
+        'mb-10',
+        centered && 'mx-auto max-w-2xl text-center',
+    ]}>
+        {eyebrow && (
+            <p class="text-[10px] font-semibold uppercase tracking-[.22em] text-[var(--accent)]">
+                {eyebrow}
+            </p>
+        )}
+
+        <h2 class="mt-3 font-display text-3xl md:text-4xl">
+            {title}
+        </h2>
+
+        {description && (
+            <p class="mt-4 text-sm leading-7 text-muted">
+                {description}
+            </p>
+        )}
+    </div>
+
+    <slot />
+</section>

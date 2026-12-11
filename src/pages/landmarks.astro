@@ -1,0 +1,203 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout
+    title="Silay City Heritage Landmarks"
+    description="Explore the ancestral mansions, museums, religious landmarks, and historical sites of Silay City, Negros Occidental."
+>
+    <!-- PAGE HEADER -->
+    <PageHeader
+        eyebrow="Discover Silay's Heritage"
+        title="Stories preserved in every landmark."
+        description="Explore the ancestral mansions, historic architecture, and cultural landmarks that make Silay City the Paris of Negros."
+        image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Balay_Negrense_road_view_%28Cinco_De_Noviembre%2C_Silay%2C_Negros_Occidental%3B_10-27-2022%29.jpg/1280px-Balay_Negrense_road_view_%28Cinco_De_Noviembre%2C_Silay%2C_Negros_Occidental%3B_10-27-2022%29.jpg"
+        imageAlt="Balay Negrense ancestral house in Silay City"
+    />
+
+    <!-- INTRODUCTION -->
+    <section class="bg-(--background) py-16 md:py-20">
+        <div class="container-main grid gap-10 md:grid-cols-2 md:items-center">
+
+            <div class="reveal">
+                <p class="text-[10px] font-semibold uppercase tracking-[.22em] text-(--accent)">
+                    A Journey Through Time
+                </p>
+
+                <h2 class="mt-4 font-display text-3xl leading-tight md:text-5xl">
+                    Discover the architectural heritage of Silay.
+                </h2>
+
+                <p class="mt-6 text-xs leading-8 text-muted">
+                    Silay City is recognized for its collection of ancestral
+                    houses, historic buildings, and cultural landmarks.
+                    These places preserve stories about the city's history,
+                    architecture, traditions, and the generations who helped
+                    shape its identity.
+                </p>
+
+                <p class="mt-4 text-xs leading-8 text-muted">
+                    Explore these landmarks and discover the heritage that
+                    continues to make Silay an important cultural destination
+                    in Negros Occidental.
+                </p>
+            </div>
+
+            <div class="reveal">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-(--surface) p-6">
+                        <p class="font-display text-4xl text-(--accent)">
+                            06
+                        </p>
+                        <p class="mt-2 text-[10px] uppercase tracking-widest text-muted">
+                            Featured Landmarks
+                        </p>
+                    </div>
+
+                    <div class="bg-(--surface) p-6">
+                        <p class="font-display text-4xl text-(--accent)">
+                            1898
+                        </p>
+                        <p class="mt-2 text-[10px] uppercase tracking-widest text-muted">
+                            Historic Milestone
+                        </p>
+                    </div>
+
+                    <div class="col-span-2 overflow-hidden">
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/6/69/Bernandino_Jalandoni_Ancestral_House%2C_Silay_City%2C_Negros_Occidental.JPG"
+                            alt="Bernardino Jalandoni ancestral house in Silay City"
+                            class="h-52 w-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LANDMARK COLLECTION -->
+    <Section
+        eyebrow="Explore the Collection"
+        title="Silay's heritage landmarks."
+        description="Discover six featured places connected to the city's architecture, history, religious traditions, and cultural identity."
+    >
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-theme pb-5">
+            <p class="text-xs text-muted">
+                Showing {landmarks.length} featured landmarks
+            </p>
+
+            <a
+                href="/visit"
+                class="text-[10px] font-semibold uppercase tracking-widest text-(--accent) transition hover:opacity-70"
+            >
+                Plan Your Visit →
+            </a>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-2">
+            {landmarks.map((landmark) => (
+                <LandmarkCard landmark={landmark} />
+            ))}
+        </div>
+    </Section>
+
+    <!-- HERITAGE PRESERVATION -->
+    <section class="bg-[#30231D] py-20 text-[#F5F0E6]">
+        <div class="container-main grid gap-10 md:grid-cols-2 md:items-center">
+
+            <div class="reveal">
+                <p class="text-[10px] font-semibold uppercase tracking-[.22em] text-[#D8B36F]">
+                    Preserve Our Heritage
+                </p>
+
+                <h2 class="mt-4 font-display text-3xl leading-tight md:text-5xl">
+                    Every heritage site has a story worth protecting.
+                </h2>
+
+                <p class="mt-6 text-xs leading-8 text-white/70">
+                    Historical buildings and cultural places are valuable
+                    reminders of the past. Responsible tourism helps protect
+                    these landmarks for future generations.
+                </p>
+            </div>
+
+            <div class="reveal border border-[#C49A50]/40 p-7 md:p-9">
+                <h3 class="font-display text-2xl text-[#E5BC7A]">
+                    Heritage Visitor Reminders
+                </h3>
+
+                <ul class="mt-6 space-y-5 text-xs leading-6 text-white/75">
+                    <li class="flex gap-3">
+                        <span class="text-[#D8B36F]">01.</span>
+                        Respect private properties and restricted areas.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span class="text-[#D8B36F]">02.</span>
+                        Ask permission before taking photographs indoors.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span class="text-[#D8B36F]">03.</span>
+                        Avoid touching or damaging historical objects.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span class="text-[#D8B36F]">04.</span>
+                        Follow the rules and instructions of site personnel.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span class="text-[#D8B36F]">05.</span>
+                        Confirm opening hours and admission arrangements.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FESTIVAL LINK -->
+    <section class="bg-(--surface) py-20 text-center">
+        <div class="container-main reveal">
+
+            <p class="text-[10px] font-semibold uppercase tracking-[.22em] text-(--accent)">
+                Continue Exploring
+            </p>
+
+            <h2 class="mt-4 font-display text-3xl md:text-4xl">
+                Experience more of Silay's culture.
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-xl text-xs leading-7 text-muted">
+                Beyond its historic buildings, discover the festivals,
+                celebrations, and traditions that bring the city to life.
+            </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a
+                    href="/festivals"
+                    class="bg-(--accent) px-7 py-4 text-[10px] font-semibold uppercase tracking-widest text-white transition hover:opacity-80"
+                >
+                    Explore Festivals →
+                </a>
+
+                <a
+                    href="/visit"
+                    class="border border-theme px-7 py-4 text-[10px] font-semibold uppercase tracking-widest transition hover:border-(--accent) hover:text-(--accent)"
+                >
+                    Visitor Guide
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</BaseLayout>

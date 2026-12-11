@@ -1,0 +1,82 @@
+
+---
+const links = [
+    { label: 'Home', href: '/' },
+    { label: 'Landmarks', href: '/landmarks' },
+    { label: 'Festivals', href: '/festivals' },
+    { label: 'Visitor Guide', href: '/visit' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-theme bg-[var(--background)]/95 backdrop-blur-md">
+    <div class="container-main flex h-[76px] items-center justify-between">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3" aria-label="Silay City Heritage Guide home">
+            <span class="font-display text-2xl font-semibold tracking-tight">
+                SILAY<span class="text-[var(--accent)]">.</span>
+            </span>
+
+            <span class="hidden border-l border-theme pl-3 text-[9px] uppercase leading-4 tracking-[.16em] text-muted sm:block">
+                Paris of Negros<br />Heritage Guide
+            </span>
+        </a>
+
+        <!-- Single Navigation -->
+        <nav class="flex items-center gap-4 sm:gap-6 md:gap-8" aria-label="Main navigation">
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    aria-current={currentPath === link.href ? 'page' : undefined}
+                    class:list={[
+                        'py-2 text-[10px] transition-colors hover:text-[var(--accent)] sm:text-[11px]',
+                        currentPath === link.href
+                            ? 'border-b border-[var(--accent)] text-[var(--accent)]'
+                            : 'text-muted',
+                    ]}
+                >
+                    {link.label}
+                </a>
+            ))}
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button
+            id="theme-toggle"
+            type="button"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-theme text-sm transition-colors hover:border-[var(--accent)]"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+        >
+            <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+    </div>
+</header>
+
+<script>
+    const themeButton = document.querySelector('#theme-toggle');
+    const themeIcon = document.querySelector('#theme-icon');
+
+    function updateThemeIcon() {
+        const isDark = document.documentElement.classList.contains('dark');
+
+        if (themeIcon) {
+            themeIcon.textContent = isDark ? '☀' : '☾';
+        }
+    }
+
+    updateThemeIcon();
+
+    themeButton?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+
+        try {
+            localStorage.setItem('silay-theme', isDark ? 'dark' : 'light');
+        } catch {
+            // Theme still works for the current page.
+        }
+
+        updateThemeIcon();
+    });
+</script>
