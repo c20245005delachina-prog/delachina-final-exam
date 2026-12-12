@@ -1,123 +1,82 @@
-
----
----
-
 <form
-    action="/api/contact"
-    method="POST"
-    class="border border-theme bg-(--surface) p-6 shadow-sm sm:p-9"
+  action="/api/contact"
+  method="POST"
+  class="border border-theme bg-(--surface) p-6 shadow-sm sm:p-9"
 >
-    <div class="grid gap-6 sm:grid-cols-2">
-        <!-- NAME -->
-        <div>
-            <label
-                for="name"
-                class="mb-2 block text-xs font-semibold uppercase tracking-widest text-(--foreground)"
-            >
-                Full Name *
-            </label>
-
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your full name"
-                required
-                maxlength="100"
-                autocomplete="name"
-                class="w-full border border-theme bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
-            />
-        </div>
-
-        <!-- EMAIL -->
-        <div>
-            <label
-                for="email"
-                class="mb-2 block text-xs font-semibold uppercase tracking-widest text-(--foreground)"
-            >
-                Email Address *
-            </label>
-
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="you@example.com"
-                required
-                maxlength="254"
-                autocomplete="email"
-                class="w-full border border-theme bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
-            />
-        </div>
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label
+        for="name"
+        class="mb-2 block text-xs font-semibold uppercase tracking-widest text-(--foreground)"
+      >
+        Full Name *
+      </label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Enter your full name"
+        required
+        maxlength="100"
+        autocomplete="name"
+        class="w-full border border-theme bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
+      />
     </div>
 
-    <!-- MESSAGE -->
-    <div class="mt-6">
-        <label
-            for="message"
-            class="mb-2 block text-xs font-semibold uppercase tracking-widest text-(--foreground)"
-        >
-            Message *
-        </label>
-
-        <textarea
-            id="message"
-            name="message"
-            rows="6"
-            placeholder="Write your message here..."
-            required
-            minlength="10"
-            maxlength="2000"
-            class="w-full resize-y border border-theme bg-(--background) px-4 py-3 text-sm leading-7 text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
-        ></textarea>
-
-        <p class="mt-2 text-xs text-muted">
-            Please provide at least 10 characters.
-        </p>
+    <div>
+      <label
+        for="email"
+        class="mb-2 block text-xs font-semibold uppercase tracking-widest text-(--foreground)"
+      >
+        Email Address *
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@example.com"
+        required
+        maxlength="254"
+        autocomplete="email"
+        class="w-full border border-theme bg-(--background) px-4 py-3 text-sm text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
+      />
     </div>
+  </div>
 
-    <!-- PRIVACY NOTICE -->
-    <div class="mt-6 flex items-start gap-3">
-        <input
-            type="checkbox"
-            id="privacy"
-            name="privacy"
-            value="accepted"
-            required
-            class="mt-1 accent-(--accent)"
-        />
-
-        <label for="privacy" class="text-xs leading-6 text-muted">
-            I agree to have my submitted information used to respond to my message.
-        </label>
-    </div>
-
-    <!-- SUBMIT -->
-    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs leading-6 text-muted">
-            Fields marked with * are required.
-        </p>
-
-        <button
-            type="submit"
-            class="inline-flex items-center justify-center gap-3 bg-(--accent) px-8 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-(--foreground)"
-        >
-            <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            >
-                <rect width="20" height="16" x="2" y="4" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            Send a message
-        </button>
-    </div>
+  <div class="mt-6">
+    <label
+      for="message"
+      class="mb-2 block text-xs font-semibold uppercase tracking-widest text-(--foreground)"
+    >
+      Message *
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      rows="6"
+      placeholder="Write your message here..."
+      required
+      maxlength="2000"
+      class="w-full resize-y border border-theme bg-(--background) px-4 py-3 text-sm leading-7 text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
+    ></textarea>
+  </div>
+  <!-- Honeypot: hidden from people, but bots often fill it in. -->
+  <div class="hidden" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input
+      type="text"
+      id="website"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+  <div class="mt-8">
+    <button
+      type="submit"
+      class="inline-flex items-center justify-center border border-(--accent) bg-(--accent) px-8 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:border-(--foreground) hover:bg-(--foreground)"
+    >
+      Send a Message
+    </button>
+  </div>
 </form>
