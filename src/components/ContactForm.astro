@@ -60,17 +60,6 @@
       class="w-full resize-y border border-theme bg-(--background) px-4 py-3 text-sm leading-7 text-(--foreground) outline-none transition-colors placeholder:text-muted focus:border-(--accent)"
     ></textarea>
   </div>
-  <!-- Honeypot: hidden from people, but bots often fill it in. -->
-  <div class="hidden" aria-hidden="true">
-    <label for="website">Leave this field empty</label>
-    <input
-      type="text"
-      id="website"
-      name="website"
-      tabindex="-1"
-      autocomplete="off"
-    />
-  </div>
   <div class="mt-8">
     <button
       type="submit"
@@ -80,3 +69,14 @@
     </button>
   </div>
 </form>
+
+<style>
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
